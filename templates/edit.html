@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>编辑岗位信息</h2>
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label for="company_name">企业名称 *</label>
+                <input type="text" id="company_name" name="company_name" required 
+                       value="{{ job.company_name }}" placeholder="请输入企业名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="position_name">岗位名称 *</label>
+                <input type="text" id="position_name" name="position_name" required 
+                       value="{{ job.position_name }}" placeholder="请输入岗位名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="salary">薪资 *</label>
+                <input type="text" id="salary" name="salary" required 
+                       value="{{ job.salary }}" placeholder="例如：15K-25K/月">
+            </div>
+            
+            <div class="form-group">
+                <label for="location">工作地点</label>
+                <input type="text" id="location" name="location" 
+                       value="{{ job.location or '' }}" placeholder="例如：北京、上海、远程">
+            </div>
+            
+            <div class="form-group">
+                <label for="requirements">具体要求 *</label>
+                <textarea id="requirements" name="requirements" required 
+                          placeholder="请输入岗位的具体要求，包括技能要求、工作经验等">{{ job.requirements }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="status">当前状态</label>
+                <select id="status" name="status">
+                    {% for status in statuses %}
+                        <option value="{{ status }}" {% if job.status == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn">更新岗位</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>岗位列表</h2>
+    <p>共有 {{ jobs|length }} 个岗位记录</p>
+    
+    <!-- 搜索和筛选区域 -->
+    <div class="filter-section">
+        <form method="GET" class="filter-form">
+            <div class="form-group">
+                <label for="search">搜索岗位</label>
+                <input type="text" id="search" name="search" value="{{ search }}" 
+                       placeholder="输入企业名称、岗位名称或要求...">
+            </div>
+            <div class="form-group">
+                <label for="status">状态筛选</label>
+                <select id="status" name="status">
+                    <option value="">全部状态</option>
+                    {% for status in statuses %}
+                        <option value="{{ status }}" 
+                                {% if status == status_filter %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn">搜索</button>
+                {% if search or status_filter %}
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">重置</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+    
+    <!-- 岗位列表表格 -->
+    {% if jobs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>企业名称</th>
+                    <th>岗位名称</th>
+                    <th>薪资</th>
+                    <th>地点</th>
+                    <th>状态</th>
+                    <th>发布日期</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.company_name }}</td>
+                        <td>{{ job.position_name }}</td>
+                        <td>{{ job.salary }}</td>
+                        <td>{{ job.location or '未知' }}</td>
+                        <td>
+                            <span class="status-badge status-{{ job.status }}">
+                                {{ job.status }}
+                            </span>
+                        </td>
+                        <td>{{ job.posted_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_job', job_id=job.id) }}" class="btn btn-secondary">编辑</a>
+                            <form action="{{ url_for('delete_job', job_id=job.id) }}" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger" 
+                                        onclick="return confirm('确定要删除这个岗位记录吗？');">
+                                    删除
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7">
+                            <strong>具体要求：</strong>{{ job.requirements }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="card" style="text-align: center; padding: 40px;">
+            <p style="font-size: 18px; color: #666;">暂无岗位记录</p>
+            <a href="{{ url_for('add_job') }}" class="btn" style="margin-top: 20px;">立即添加</a>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>添加新岗位</h2>
+    <div class="card">
+        <form method="POST">
+            <div class="form-group">
+                <label for="company_name">企业名称 *</label>
+                <input type="text" id="company_name" name="company_name" required 
+                       placeholder="请输入企业名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="position_name">岗位名称 *</label>
+                <input type="text" id="position_name" name="position_name" required 
+                       placeholder="请输入岗位名称">
+            </div>
+            
+            <div class="form-group">
+                <label for="salary">薪资 *</label>
+                <input type="text" id="salary" name="salary" required 
+                       placeholder="例如：15K-25K/月">
+            </div>
+            
+            <div class="form-group">
+                <label for="location">工作地点</label>
+                <input type="text" id="location" name="location" 
+                       placeholder="例如：北京、上海、远程">
+            </div>
+            
+            <div class="form-group">
+                <label for="requirements">具体要求 *</label>
+                <textarea id="requirements" name="requirements" required 
+                          placeholder="请输入岗位的具体要求，包括技能要求、工作经验等"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="status">当前状态</label>
+                <select id="status" name="status">
+                    <option value="未申请">未申请</option>
+                    <option value="已申请">已申请</option>
+                    <option value="面试中">面试中</option>
+                    <option value="已录用">已录用</option>
+                    <option value="已拒绝">已拒绝</option>
+                </select>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn">保存岗位</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">取消</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
